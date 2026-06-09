@@ -1,0 +1,87 @@
+{
+  "name": "张设计",
+  "nameEn": "Zhang Sheji",
+  "title": "品牌设计师",
+  "titleEn": "Brand Designer",
+  "location": "上海",
+  "locationEn": "Shanghai",
+  "email": "hello@example.com",
+  "bio": "8 年品牌设计经验，专注为科技与新消费品牌提供视觉识别与数字体验设计。曾服务 XYZ、ABC 等知名企业，擅长从品牌策略到落地物料的完整设计交付。相信好的设计始于对问题本质的理解，而非对潮流的追随。",
+  "bioEn": "Brand designer with 8 years of experience, specializing in visual identity and digital experience for tech and DTC brands. I believe great design starts with understanding the problem, not following trends.",
+  "avatar": "/images/avatar/avatar.webp",
+  "experience": [
+    {
+      "company": "某设计工作室",
+      "companyEn": "A Design Studio",
+      "role": "设计总监",
+      "roleEn": "Design Director",
+      "start": "2021-03",
+      "end": null,
+      "description": "负责品牌设计团队管理及重点项目创意方向，带领 5 人团队服务超过 20 个品牌客户。推动工作室从纯视觉执行向品牌策略咨询转型。",
+      "descriptionEn": "Led a team of 5 designers, delivered brand identity projects for 20+ clients.",
+      "highlights": [
+        "主导品牌策略服务线从0到1的搭建",
+        "年度营收增长40%",
+        "2个项目获Behance首页推荐"
+      ],
+      "highlightsEn": [
+        "Built brand strategy service line from scratch",
+        "40% annual revenue growth",
+        "2 projects featured on Behance"
+      ]
+    },
+    {
+      "company": "ABC 科技",
+      "companyEn": "ABC Tech",
+      "role": "资深视觉设计师",
+      "roleEn": "Senior Visual Designer",
+      "start": "2017-06",
+      "end": "2021-02",
+      "description": "负责公司全线产品的品牌视觉与营销设计，包括官网、产品发布、品牌活动及数字广告的视觉创意。",
+      "descriptionEn": "Responsible for brand visual design across product lines, including website, launches, campaigns, and digital ads.",
+      "highlights": [
+        "主导品牌2.0视觉升级，覆盖产品及营销全触点",
+        "设计系统从0搭建，设计-开发协作效率提升50%"
+      ],
+      "highlightsEn": [
+        "Led brand 2.0 visual refresh across all touchpoints",
+        "Built design system, 50% improvement in design-dev efficiency"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "school": "某美术学院",
+      "schoolEn": "An Art Academy",
+      "degree": "学士",
+      "degreeEn": "Bachelor",
+      "field": "视觉传达设计",
+      "fieldEn": "Visual Communication Design",
+      "year": 2015
+    }
+  ],
+  "skills": [
+    "Brand Identity",
+    "Visual Identity System",
+    "UI/UX Design",
+    "Design System",
+    "Art Direction",
+    "Motion Design",
+    "Figma",
+    "Adobe Creative Suite",
+    "Blender（基础）"
+  ],
+  "clients": [
+    { "name": "XYZ 科技", "industry": "SaaS" },
+    { "name": "某新消费品牌", "industry": "消费品" },
+    { "name": "某金融机构", "industry": "金融" }
+  ],
+  "languages": [
+    { "name": "中文", "level": "母语" },
+    { "name": "English", "level": "Fluent (IELTS 7.0)" }
+  ],
+  "resumePDF": {
+    "zh": "/files/resume-zh.pdf",
+    "en": "/files/resume-en.pdf"
+  }
+}

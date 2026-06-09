@@ -1,0 +1,24 @@
+{
+  "name": "张设计",
+  "nameEn": "Zhang Sheji",
+  "title": "品牌设计师",
+  "titleEn": "Brand Designer",
+  "url": "https://example.com",
+  "defaultLocale": "zh-CN",
+  "locales": ["zh-CN", "en"],
+  "ogImage": "/images/og/og-default.webp",
+  "social": {
+    "dribbble": "https://dribbble.com/yourname",
+    "behance": "https://behance.net/yourname",
+    "zcool": "https://yourname.zcool.com.cn",
+    "linkedin": "https://linkedin.com/in/yourname",
+    "twitter": "",
+    "instagram": "",
+    "email": "hello@example.com",
+    "wechat": ""
+  },
+  "analytics": {
+    "provider": "plausible",
+    "id": "example.com"
+  }
+}

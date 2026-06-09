@@ -1,0 +1,35 @@
+{
+  "name": "张设计",
+  "title": "品牌设计师",
+  "location": "上海",
+  "email": "hello@example.com",
+  "bio": "8 年品牌设计经验，专注为科技与新消费品牌提供视觉识别与数字体验设计。曾服务多家知名企业，擅长从品牌策略到落地物料的完整设计交付。相信好的设计始于对问题本质的理解，而非对潮流的追随。",
+  "avatar": "/images/avatar/avatar.webp",
+  "experience": [
+    {
+      "company": "某设计工作室",
+      "role": "设计总监",
+      "start": "2021-03",
+      "end": null,
+      "description": "负责品牌设计团队管理及重点项目创意方向，带领 5 人团队服务超过 20 个品牌客户。",
+      "highlights": ["主导品牌策略服务线从0到1的搭建", "年度营收增长40%", "2个项目获Behance首页推荐"]
+    },
+    {
+      "company": "某科技公司",
+      "role": "资深视觉设计师",
+      "start": "2017-06",
+      "end": "2021-02",
+      "description": "负责全线产品的品牌视觉与营销设计，包括官网、产品发布及数字广告的视觉创意。",
+      "highlights": ["主导品牌2.0视觉升级", "设计系统从0搭建，协作效率提升50%"]
+    }
+  ],
+  "education": [
+    { "school": "某美术学院", "degree": "学士", "field": "视觉传达设计", "year": 2015 }
+  ],
+  "skills": ["品牌识别设计", "视觉识别系统", "UI/UX 设计", "设计系统搭建", "动效设计", "Figma", "Adobe Creative Suite"],
+  "clients": [
+    { "name": "某科技公司", "industry": "SaaS" },
+    { "name": "某新消费品牌", "industry": "消费品" }
+  ],
+  "resumePDF": "/files/resume.pdf"
+}

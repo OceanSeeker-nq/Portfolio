@@ -1,0 +1,105 @@
+/* ===== Design Tokens ===== */
+/* 规范来源: docs/02-品牌与视觉体系/ */
+/* 色彩: 色彩系统.md / 字体: 字体与排版.md / 间距: 栅格与间距.md / 响应式: 响应式适配规范.md */
+
+:root {
+  /* ---- Colors: Light ---- */
+  --color-primary: #111111;
+  --color-bg: #FFFFFF;
+  --color-bg-secondary: #F5F5F5;
+  --color-border: #E5E5E5;
+  --color-accent: #0066FF;
+  --color-accent-hover: #0052CC;
+  --color-text-primary: #111111;
+  --color-text-secondary: #666666;
+  --color-text-tertiary: #999999;
+  --color-success: #16A34A;
+  --color-error: #DC2626;
+  --color-warning: #F59E0B;
+
+  /* ---- Typography (clamp: Desktop → Phone) ---- */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-cjk: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --text-display-xl: clamp(2.125rem, 1.107rem + 3.62vw, 4.5rem);
+  --text-display-l:  clamp(1.875rem, 1.194rem + 2.84vw, 3.5rem);
+  --text-h1:          clamp(1.75rem,  1.262rem + 2.03vw, 3rem);
+  --text-h2:          clamp(1.5rem,   1.174rem + 1.36vw, 2.25rem);
+  --text-h3:          clamp(1.25rem,  1.043rem + 0.86vw, 1.75rem);
+  --text-h4:          clamp(1.125rem, 1.022rem + 0.43vw, 1.5rem);
+  --text-body-l:      clamp(1rem,     0.949rem + 0.21vw, 1.125rem);
+  --text-body:        clamp(0.9375rem,0.915rem + 0.095vw, 1rem);
+  --text-small:       clamp(0.8125rem,0.79rem + 0.095vw, 0.875rem);
+  --text-caption:     0.75rem;
+
+  /* ---- Spacing (8pt Grid) ---- */
+  --space-4: 4px;    --space-8: 8px;    --space-12: 12px;
+  --space-16: 16px;  --space-24: 24px;  --space-32: 32px;
+  --space-48: 48px;  --space-64: 64px;  --space-80: 80px;
+  --space-96: 96px;  --space-128: 128px;
+  --space-192: 192px; --space-256: 256px;
+
+  /* ---- Grid ---- */
+  --grid-columns: 12;
+  --grid-gap: 24px;
+  --grid-margin: 80px;
+  --content-max: 1280px;
+  --content-text: 720px;
+
+  /* ---- Spacing/Height (responsive) ---- */
+  --section-gap: 192px;
+  --navbar-height: 80px;
+
+  /* ---- Radius ---- */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-full: 9999px;
+}
+
+/* ---- Dark Mode ---- */
+[data-theme="dark"] {
+  --color-primary: #FFFFFF;
+  --color-bg: #0A0A0A;
+  --color-bg-secondary: #1A1A1A;
+  --color-border: #2A2A2A;
+  --color-accent: #3388FF;
+  --color-accent-hover: #5599FF;
+  --color-text-primary: #FAFAFA;
+  --color-text-secondary: #999999;
+  --color-text-tertiary: #666666;
+}
+
+/* ---- Responsive: Laptop ---- */
+@media (max-width: 1440px) {
+  :root {
+    --section-gap: 144px;
+    --grid-margin: 48px;
+    --content-max: 1080px;
+    --content-text: 640px;
+  }
+}
+
+/* ---- Responsive: Tablet ---- */
+@media (max-width: 1024px) {
+  :root {
+    --section-gap: 96px;
+    --grid-margin: 32px;
+    --grid-gap: 20px;
+    --navbar-height: 64px;
+  }
+}
+
+/* ---- Responsive: Phone ---- */
+@media (max-width: 767px) {
+  :root {
+    --section-gap: 64px;
+    --grid-margin: 20px;
+    --grid-gap: 16px;
+    --content-text: 100%;
+    --navbar-height: 56px;
+  }
+}
+
+/* ---- 4K: lock content ---- */
+@media (min-width: 1921px) {
+  :root { --content-max: 1440px; }
+}
