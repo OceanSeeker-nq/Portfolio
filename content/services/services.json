@@ -1,0 +1,28 @@
+{
+  "heading": "服务与报价",
+  "description": "从品牌策略到视觉落地，提供完整的品牌设计服务",
+  "items": [
+    {
+      "icon": "palette",
+      "name": "品牌视觉识别",
+      "description": "Logo 设计、色彩系统、字体规范、品牌手册，为品牌建立完整视觉体系",
+      "startingPrice": "¥20,000 起"
+    },
+    {
+      "icon": "monitor",
+      "name": "网站与数字体验",
+      "description": "官网设计、落地页、小程序界面，注重转化率与用户体验的数字化触点设计",
+      "startingPrice": "¥30,000 起"
+    },
+    {
+      "icon": "file-text",
+      "name": "包装与物料设计",
+      "description": "产品包装、宣传物料、品牌周边，线上线下的视觉一致性管理",
+      "startingPrice": "¥15,000 起"
+    }
+  ],
+  "cta": {
+    "label": "咨询报价",
+    "href": "/contact"
+  }
+}

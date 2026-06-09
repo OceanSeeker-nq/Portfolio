@@ -1,0 +1,23 @@
+[
+  {
+    "title": "Behance 首页推荐",
+    "year": 2025,
+    "organization": "Behance",
+    "description": "品牌视觉升级项目获 Behance 首页推荐，累计浏览 12,000+ 次",
+    "link": "https://behance.net/yourname"
+  },
+  {
+    "title": "站酷推荐设计师",
+    "year": 2024,
+    "organization": "站酷",
+    "description": "年度品牌设计类推荐设计师，作品总浏览量超 50 万",
+    "link": "https://yourname.zcool.com.cn"
+  },
+  {
+    "title": "Dribbble Debut",
+    "year": 2024,
+    "organization": "Dribbble",
+    "description": "多个作品入选 Dribbble 首页，累计获赞 3,000+",
+    "link": "https://dribbble.com/yourname"
+  }
+]

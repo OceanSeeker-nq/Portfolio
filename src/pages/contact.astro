@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactSection from '../components/layout/ContactSection.vue';
+import siteData from '../../content/site/site.json';
+---
+
+<BaseLayout title="联系我 — 张设计" description="有项目想聊聊？填写表单，24小时内回复。">
+  <ContactSection
+    client:load
+    email={siteData.social.email}
+    social={siteData.social}
+    formAction="https://formspree.io/f/your-form-id"
+  />
+</BaseLayout>

@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectGrid from '../../components/layout/ProjectGrid.vue';
+
+const modules = import.meta.glob('../../../content/portfolio/*.mdx', { eager: true });
+
+const allProjects = Object.entries(modules)
+  .filter(([path]) => !path.includes('template'))
+  .map(([, m]: [string, any]) => ({
+    title: m.frontmatter.title,
+    category: m.frontmatter.category,
+    year: m.frontmatter.year,
+    cover: m.frontmatter.cover,
+    slug: m.frontmatter.slug,
+    summary: m.frontmatter.summary,
+  }))
+  .sort((a: any, b: any) => (b.year || 0) - (a.year || 0));
+---
+
+<BaseLayout title="作品集 — 张设计" description="精选品牌设计案例">
+  <div class="px-[var(--grid-margin)] max-w-[var(--content-max)] mx-auto pt-12">
+    <h1 class="text-[var(--text-h1)] font-semibold text-[var(--color-primary)] mb-4">作品集</h1>
+  </div>
+  <ProjectGrid projects={allProjects} client:load />
+</BaseLayout>

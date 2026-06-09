@@ -1,8 +1,11 @@
 <script setup lang="ts">
+import { computed } from 'vue';
+
 interface Props {
   variant: 'display-xl' | 'display-l' | 'h1' | 'h2' | 'h3' | 'h4' | 'body-l' | 'body' | 'small' | 'caption';
   as?: string;
   color?: string;
+  class?: string;
 }
 
 const props = withDefaults(defineProps<Props>(), { color: 'var(--color-text-primary)' });
@@ -17,13 +20,15 @@ const weights: Record<string, string> = {
   h1: 'font-semibold', h2: 'font-semibold', h3: 'font-semibold', h4: 'font-medium',
   'body-l': '', body: '', small: '', caption: '',
 };
+
+const sizeClass = computed(() => `text-[var(--text-${props.variant})]`);
 </script>
 
 <template>
   <component
     :is="props.as || tagMap[props.variant]"
-    :style="{ fontSize: `var(--text-${props.variant})`, color: props.color }"
-    :class="weights[props.variant]"
+    :style="{ color: props.color }"
+    :class="[sizeClass, weights[props.variant], props.class]"
   >
     <slot />
   </component>

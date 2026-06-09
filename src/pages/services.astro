@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ServicesSection from '../components/layout/ServicesSection.vue';
+import CTASection from '../components/layout/CTASection.vue';
+import servicesData from '../../content/services/services.json';
+---
+
+<BaseLayout title="服务与报价 — 张设计" description={servicesData.description}>
+  <div class="px-[var(--grid-margin)] max-w-[var(--content-max)] mx-auto pt-12">
+    <h1 class="text-[var(--text-h1)] font-semibold text-[var(--color-primary)] mb-4">服务与报价</h1>
+  </div>
+  <ServicesSection
+    client:load
+    heading={servicesData.heading}
+    description={servicesData.description}
+    items={servicesData.items}
+  />
+  <CTASection client:load />
+</BaseLayout>

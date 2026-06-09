@@ -5,6 +5,7 @@ interface Props {
   disabled?: boolean;
   loading?: boolean;
   href?: string;
+  class?: string;
 }
 
 withDefaults(defineProps<Props>(), { variant: 'primary', size: 'md' });
@@ -28,7 +29,7 @@ const sizes: Record<string, string> = {
     :is="$props.href ? 'a' : 'button'"
     :href="$props.href"
     :disabled="$props.disabled || $props.loading"
-    :class="['inline-flex items-center justify-center font-medium rounded-lg transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] disabled:opacity-40 disabled:pointer-events-none select-none', variants[$props.variant!], sizes[$props.size!]]"
+    :class="['inline-flex items-center justify-center font-medium rounded-lg transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] disabled:opacity-40 disabled:pointer-events-none select-none', variants[$props.variant!], sizes[$props.size!], $props.class]"
   >
     <svg v-if="$props.loading" class="animate-spin h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none">
       <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>

@@ -1,0 +1,55 @@
+name: Deploy to OSS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v2
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'pnpm'
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm build
+
+      - name: Setup ossutil
+        run: |
+          wget -q https://gosspublic.alicdn.com/ossutil/1.7.x/ossutil64
+          chmod +x ossutil64
+          ./ossutil64 config \
+            --access-key-id ${{ secrets.OSS_ACCESS_KEY_ID }} \
+            --access-key-secret ${{ secrets.OSS_ACCESS_KEY_SECRET }} \
+            --endpoint ${{ secrets.OSS_ENDPOINT }}
+
+      - name: Upload assets (long cache)
+        run: |
+          ./ossutil64 sync dist/ oss://${{ secrets.OSS_BUCKET }}/ \
+            --delete --cache-control "public, max-age=31536000, immutable" \
+            --exclude "*.html"
+
+      - name: Upload HTML (short cache)
+        run: |
+          ./ossutil64 sync dist/ oss://${{ secrets.OSS_BUCKET }}/ \
+            --delete --include "*.html" \
+            --cache-control "no-cache"
+
+      - name: Refresh CDN
+        run: |
+          aliyun cdn RefreshObjectCaches \
+            --ObjectPath "https://${{ secrets.CDN_DOMAIN }}/" \
+            --ObjectType Directory
+
+      - name: Verify deployment
+        run: curl -sI "https://${{ secrets.CDN_DOMAIN }}/" | head -5

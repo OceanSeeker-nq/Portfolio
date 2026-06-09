@@ -1,26 +1,37 @@
 <script setup lang="ts">
+import { computed } from 'vue';
+
 interface Props {
   variant?: 'text' | 'title' | 'rect' | 'circle';
   width?: string | number;
   height?: string | number;
+  class?: string;
 }
-withDefaults(defineProps<Props>(), { variant: 'text' });
 
-const defaults: Record<string, { w: string; h: string; rounded: string }> = {
-  text:   { w: '100%', h: '16px', rounded: 'rounded' },
-  title:  { w: '60%', h: '28px', rounded: 'rounded' },
-  rect:   { w: '100%', h: '0', rounded: 'rounded-lg' },
-  circle: { w: '128px', h: '128px', rounded: 'rounded-full' },
+const props = withDefaults(defineProps<Props>(), { variant: 'text' });
+
+const variantClasses: Record<string, string> = {
+  text:   'w-full h-4 rounded',
+  title:  'w-[60%] h-7 rounded',
+  rect:   'w-full rounded-lg aspect-video',
+  circle: 'w-32 h-32 rounded-full',
 };
+
+const hasCustomSize = computed(() => props.width !== undefined || props.height !== undefined);
+
+const inlineStyle = computed(() => {
+  if (!hasCustomSize.value) return undefined;
+  const style: Record<string, string> = {};
+  if (props.width) style.width = typeof props.width === 'number' ? `${props.width}px` : props.width;
+  if (props.height) style.height = typeof props.height === 'number' ? `${props.height}px` : props.height;
+  return style;
+});
 </script>
+
 <template>
   <div
-    :style="{
-      width: $props.width || defaults[$props.variant!].w,
-      height: $props.variant === 'rect' ? undefined : ($props.height || defaults[$props.variant!].h),
-      paddingBottom: $props.variant === 'rect' ? ($props.height || '56.25%') : undefined,
-    }"
-    :class="['bg-[var(--color-bg-secondary)] animate-shimmer', defaults[$props.variant!].rounded]"
+    :style="inlineStyle"
+    :class="[variantClasses[$props.variant!], props.class, 'bg-[var(--color-bg-secondary)] animate-shimmer']"
   />
 </template>
 

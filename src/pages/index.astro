@@ -1,17 +1,50 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/layout/Hero.vue';
+import PortfolioSection from '../components/layout/PortfolioSection.vue';
+import ServicesSection from '../components/layout/ServicesSection.vue';
+import CTASection from '../components/layout/CTASection.vue';
+import siteData from '../../content/site/site.json';
+import resumeData from '../../content/resume/resume.json';
+import servicesData from '../../content/services/services.json';
+
+const portfolioModules = import.meta.glob('../../content/portfolio/*.mdx', { eager: true });
+const featuredProjects = Object.entries(portfolioModules)
+  .filter(([path]) => !path.includes('template'))
+  .map(([, m]: [string, any]) => m)
+  .filter((m: any) => m.frontmatter.featured)
+  .sort((a: any, b: any) => (b.frontmatter.order || 0) - (a.frontmatter.order || 0))
+  .slice(0, 4)
+  .map((m: any) => ({
+    title: m.frontmatter.title,
+    category: m.frontmatter.category,
+    year: m.frontmatter.year,
+    cover: m.frontmatter.cover,
+    slug: m.frontmatter.slug,
+    summary: m.frontmatter.summary,
+  }));
 ---
 
-<BaseLayout title="Portfolio — 品牌设计师">
-  <main class="page-container" style="padding: var(--section-gap) var(--grid-margin); min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;">
-    <h1 style="font-size: var(--text-display-xl); font-weight: 700; color: var(--color-primary); text-align: center;">
-      Hello.
-    </h1>
-    <p style="font-size: var(--text-body-l); color: var(--color-text-secondary); margin-top: var(--space-24); text-align: center; max-width: 560px;">
-      项目脚手架已就绪。Design Tokens、字体、暗黑模式、响应式全部配置完成。
-    </p>
-    <p style="font-size: var(--text-small); color: var(--color-text-tertiary); margin-top: var(--space-16);">
-      试试切换暗黑模式或在 DevTools 中切换设备模拟查看响应式效果。
-    </p>
-  </main>
+<BaseLayout title={`${siteData.name} — ${siteData.title}`} description={`${resumeData.name}，${resumeData.title}，专注品牌视觉识别与数字体验设计。`}>
+  <Hero
+    name={siteData.name}
+    title={siteData.title}
+    subtitle={resumeData.bio}
+    client:load
+  />
+
+  <PortfolioSection
+    projects={featuredProjects}
+    client:load
+  />
+
+  <ServicesSection
+    heading={servicesData.heading}
+    description={servicesData.description}
+    items={servicesData.items}
+    cta={servicesData.cta}
+    client:load
+  />
+
+  <CTASection client:load />
 </BaseLayout>

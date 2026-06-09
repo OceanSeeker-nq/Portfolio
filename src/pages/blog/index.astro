@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogCard from '../../components/shared/BlogCard.vue';
+
+const modules = import.meta.glob('../../../content/blog/*.mdx', { eager: true });
+
+const posts = Object.entries(modules)
+  .filter(([path]) => !path.includes('template'))
+  .map(([, m]: [string, any]) => ({
+    title: m.frontmatter.title,
+    cover: m.frontmatter.cover,
+    date: m.frontmatter.date,
+    category: m.frontmatter.category,
+    excerpt: m.frontmatter.excerpt,
+    slug: m.frontmatter.slug,
+    readingTime: m.frontmatter.readingTime,
+  }))
+  .sort((a: any, b: any) => b.date.localeCompare(a.date));
+---
+
+<BaseLayout title="博客 — 张设计" description="设计思考、案例复盘、工具分享">
+  <section class="px-[var(--grid-margin)] max-w-[var(--content-max)] mx-auto" style="padding-top: var(--section-gap); padding-bottom: var(--section-gap);">
+    <h1 class="text-[var(--text-h1)] font-semibold text-[var(--color-primary)] mb-16">博客</h1>
+
+    {
+      posts.length > 0 ? (
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {posts.map((post: any) => (
+            <BlogCard
+              client:load
+              title={post.title}
+              cover={post.cover}
+              date={post.date}
+              category={post.category}
+              excerpt={post.excerpt}
+              slug={post.slug}
+              readingTime={post.readingTime}
+            />
+          ))}
+        </div>
+      ) : (
+        <div class="text-center py-24">
+          <p class="text-[var(--text-body-l)] text-[var(--color-text-tertiary)] mb-6">还没有文章，先看看作品吧</p>
+          <a href="/portfolio" class="inline-flex items-center justify-center h-10 px-6 rounded-lg bg-[var(--color-accent)] text-white text-sm font-medium transition-all duration-150 hover:bg-[var(--color-accent-hover)]">
+            查看作品集
+          </a>
+        </div>
+      )
+    }
+  </section>
+</BaseLayout>

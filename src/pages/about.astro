@@ -1,0 +1,122 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/ui/Button.vue';
+import TimelineItem from '../components/shared/TimelineItem.vue';
+import JsonLd from '../components/seo/JsonLd.astro';
+import resumeData from '../../content/resume/resume.json';
+import siteData from '../../content/site/site.json';
+
+function formatDate(start: string, end: string | null): string {
+  const fmt = (d: string) => d.replace('-', '.');
+  return end ? `${fmt(start)} – ${fmt(end)}` : `${fmt(start)} – 至今`;
+}
+
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: resumeData.name,
+  url: siteData.url,
+  image: new URL(resumeData.avatar, siteData.url).href,
+  jobTitle: resumeData.title,
+  sameAs: Object.values(siteData.social).filter(Boolean),
+  knowsAbout: resumeData.skills,
+};
+---
+
+<BaseLayout title={`关于 — ${resumeData.name}`} description={`${resumeData.name}，${resumeData.title}，现居${resumeData.location}。${resumeData.bio.slice(0, 100)}`}>
+  <JsonLd data={personJsonLd} />
+  <div class="max-w-[var(--content-max)] mx-auto">
+    <!-- Hero + Virtual Human: 2-col on desktop -->
+    <div class="grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-16 lg:gap-24 px-[var(--grid-margin)]" style="padding-top: var(--section-gap); padding-bottom: var(--section-gap);">
+      <!-- Left: hero content -->
+      <div>
+        <div class="w-24 h-24 rounded-full overflow-hidden bg-[var(--color-bg-secondary)] mb-8">
+          <img
+            src={resumeData.avatar}
+            alt={resumeData.name}
+            class="w-full h-full object-cover"
+            loading="eager"
+          />
+        </div>
+        <h1 class="text-[var(--text-display-l)] font-bold text-[var(--color-primary)]">
+          {resumeData.name}
+        </h1>
+        <p class="text-[var(--text-body-l)] text-[var(--color-text-secondary)] mt-2">
+          {resumeData.title} · {resumeData.location}
+        </p>
+        <p class="text-[var(--text-body)] text-[var(--color-text-secondary)] mt-6 max-w-[640px] leading-relaxed">
+          {resumeData.bio}
+        </p>
+        <div class="flex flex-wrap gap-3 mt-8">
+          <Button variant="outline" size="md" href={resumeData.resumePDF?.zh || '#'}>
+            下载简历 (PDF)
+          </Button>
+          <Button variant="outline" size="md" href={resumeData.email ? `mailto:${resumeData.email}` : '/contact'}>
+            联系我
+          </Button>
+        </div>
+      </div>
+
+      <!-- Right: virtual human (desktop only) -->
+      <div class="hidden lg:block sticky top-24 self-start">
+        <div class="aspect-[3/4] rounded-2xl bg-[var(--color-bg-secondary)] flex items-center justify-center">
+          <span class="text-sm text-[var(--color-text-tertiary)] p-8 block">虚拟人</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Timeline: Work Experience -->
+    <section class="px-[var(--grid-margin)] max-w-[720px] mx-auto" style="padding-bottom: var(--space-96);">
+      <h2 class="text-[var(--text-h2)] font-semibold text-[var(--color-primary)] mb-12">工作经历</h2>
+
+      {resumeData.experience.map((exp) => (
+        <TimelineItem
+          client:load
+          date={formatDate(exp.start, exp.end)}
+          company={exp.company}
+          jobRole={exp.role}
+          description={exp.description}
+          highlights={exp.highlights}
+        />
+      ))}
+    </section>
+
+    <!-- Skills -->
+    <section class="px-[var(--grid-margin)] max-w-[720px] mx-auto" style="padding-bottom: var(--space-96);">
+      <h2 class="text-[var(--text-h2)] font-semibold text-[var(--color-primary)] mb-8">技能</h2>
+      <div class="flex flex-wrap gap-3">
+        {resumeData.skills.map((skill) => (
+          <span class="inline-flex items-center h-8 px-4 rounded-lg bg-[var(--color-bg-secondary)] text-sm text-[var(--color-text-secondary)]">
+            {skill}
+          </span>
+        ))}
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section class="px-[var(--grid-margin)] max-w-[720px] mx-auto" style="padding-bottom: var(--space-96);">
+      <h2 class="text-[var(--text-h2)] font-semibold text-[var(--color-primary)] mb-8">教育背景</h2>
+      {resumeData.education.map((edu) => (
+        <div class="flex items-start gap-6 p-6 rounded-xl border border-[var(--color-border)]">
+          <span class="text-sm font-medium text-[var(--color-text-tertiary)] shrink-0 mt-0.5">{edu.year}</span>
+          <div>
+            <h3 class="font-semibold text-[var(--color-text-primary)]">{edu.school}</h3>
+            <p class="text-sm text-[var(--color-text-secondary)] mt-1">{edu.degree} · {edu.field}</p>
+          </div>
+        </div>
+      ))}
+    </section>
+
+    <!-- Clients -->
+    <section class="px-[var(--grid-margin)] max-w-[720px] mx-auto" style="padding-bottom: var(--section-gap);">
+      <h2 class="text-[var(--text-h2)] font-semibold text-[var(--color-primary)] mb-8">合作客户</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+        {resumeData.clients.map((client) => (
+          <div class="h-20 rounded-lg bg-[var(--color-bg-secondary)] flex items-center justify-center">
+            <span class="text-sm font-medium text-[var(--color-text-tertiary)]">{client.name}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

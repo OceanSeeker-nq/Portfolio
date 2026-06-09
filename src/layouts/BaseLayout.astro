@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import Navbar from '../components/layout/Navbar.vue';
+import Footer from '../components/layout/Footer.vue';
 
 interface Props {
   title: string;
@@ -46,7 +48,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     </script>
   </head>
 
-  <body>
-    <slot />
+  <body class="flex flex-col min-h-screen">
+    <Navbar client:load />
+    <main class="flex-1 pt-20">
+      <slot />
+    </main>
+    <Footer client:load />
   </body>
 </html>
